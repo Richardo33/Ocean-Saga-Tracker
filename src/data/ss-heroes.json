@@ -1,0 +1,8 @@
+{
+  "STR": ["Akainu Sakazuki", "Brook Wano", "Zoro Wano", "Bullet", "Law N.W", "Luffy Wano", "Inuarashi", "Niji", "Jack", "Sanji N.W", "Sabo", "Ace", "Fujitora"],
+  "DEX": ["Kozuki Hiyori", "Jinbe Wano", "Law Wano", "Nami N.W", "Mecha Franky", "Doflamingo", "Marco", "Ichiji", "Yasopp", "Queen", "Raizo", "Franky N.W", "Law"],
+  "VIT": ["Boa Lilith", "Borsalino Kizaru", "Yonko Buggy", "Usopp Wano", "Kid Wano", "Kin'emon", "Sanji Vinsmoke", "Capone Bege", "Carina", "Magellan", "Burgess", "Carrot", "Enel"],
+  "AGI": ["Aokiji Kuzan", "Shirahoshi", "Robin Wano", "Nami Wano", "Nekomamushi", "Reiju", "Robin N.W", "Cracker", "Moria", "Brook N.W", "Usopp N.W", "Jinbe"],
+  "INT": ["Luffy Nika", "Kaido Hybrid", "Yamato", "Uta", "Shanks", "Whitebeard", "Mihawk", "Oden", "Benn Beckman", "Luffy SM", "Rayleigh", "Aokiji", "Big Mom", "Akainu", "Luffy N.W", "Crocodile", "Shiki"],
+  "PSY": ["Ace & Sabo", "Kaido", "King", "Katakuri", "Hidden Black Sanji", "Chopper N.W", "Kuma", "Blackbeard", "Hancock", "Kizaru", "Luffy BM", "Zoro N.W", "Sengoku"]
+}
