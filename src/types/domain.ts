@@ -47,7 +47,12 @@ export type TeamMember = { id: string; teamId: string; accountHeroId: string; po
 export type EquipmentSlot = "head" | "armor" | "pants" | "shoes";
 export type HeroClass = "SLASHER" | "SHOOTER" | "FIGHTER" | "SUPPORT" | "CAPTAIN";
 export type StoneType = "Blue" | "Yellow" | "Purple" | "Green" | "Red" | "Orange" | "Golden";
-export type EquipmentCatalogItem = { id: string; name: string; slot: EquipmentSlot; variant: string; roleRestriction: HeroClass | null; rarity: "RED"; starLevel: 6; stats: Record<string, string | number> | null; bonusEffect: string | null; dataVerified: boolean };
+export type EquipmentStatKey = "ATK_FLAT" | "HP_FLAT" | "ATK_PERCENT" | "HP_PERCENT" | "SKILL_DAMAGE_PERCENT" | "CRIT_PERCENT" | "CRIT_DAMAGE_PERCENT" | "BLOCK_PERCENT" | "ARMOR_BREAK_PERCENT" | "DAMAGE_REDUCTION_PERCENT" | "ACCURACY_PERCENT" | "IMMUNITY_PERCENT" | "SPEED_FLAT";
+export type EquipmentStat = { stat: EquipmentStatKey; value: number };
+export type EquipmentCatalogItem = {
+  id: string; catalogKey: string; name: string; slot: EquipmentSlot; setName: string; classBonusFor: HeroClass | null; rarity: "RED"; starLevel: 6;
+  baseStats: EquipmentStat[]; primaryBonuses: EquipmentStat[]; classBonuses: EquipmentStat[]; setBonuses: EquipmentStat[]; setBonusNeedsConfirmation: boolean; dataVerified: boolean;
+};
 export type ArtifactStarEffect = { star: number; text: string };
 export type ArtifactCatalogItem = { id: string; sourceId: number; name: string; quality: number; factionBonusCondition: HeroFaction | null; roleBonusCondition: HeroClass | null; effectsByStar: ArtifactStarEffect[]; sourceStatus: "Released in APK data" | "Unreleased in APK data"; sourceUrl: string };
-export type HeroLoadout = { headEquipmentId: string | null; armorEquipmentId: string | null; pantsEquipmentId: string | null; shoesEquipmentId: string | null; artifactId: string | null; artifactStar: number | null; stoneType: StoneType | null; stoneStar: number | null; stoneDescription: string | null; stoneCustomEffect: string | null };
+export type HeroLoadout = { headEquipmentId: string | null; armorEquipmentId: string | null; pantsEquipmentId: string | null; shoesEquipmentId: string | null; artifactId: string | null; artifactStar: number | null; stoneType: StoneType | null; stoneStar: number | null; stoneDescription: string | null; stoneCustomEffect: string | null; stoneUpdatedAt: string | null };

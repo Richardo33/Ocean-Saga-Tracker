@@ -12,7 +12,7 @@ const lineupSchema = z.object({
   const slots = new Set(members.map((member) => member.slot));
   const heroes = new Set(members.map((member) => member.accountHeroId));
   if (slots.size !== members.length || heroes.size !== members.length) context.addIssue({ code: "custom", message: "Slot dan hero tidak boleh duplikat." });
-  if (members.some((member) => member.position !== (member.slot <= 3 ? "front" : "back"))) context.addIssue({ code: "custom", message: "Posisi tidak sesuai dengan slot." });
+  if (members.some((member) => member.position !== (member.slot <= 2 ? "front" : "back"))) context.addIssue({ code: "custom", message: "Posisi tidak sesuai dengan slot." });
 });
 
 export async function saveTeamLineupAction(input: unknown) {

@@ -41,7 +41,7 @@ export function HeroManagementDialog({ hero, account }: { hero: Hero; account: P
     if (!window.confirm(`Hapus ${hero.name} beserta data akun terkait?`)) return;
     startTransition(async () => {
       const result = await deleteHeroAction(new FormData(form));
-      if ("success" in result) router.push("/#collection");
+      if ("success" in result) router.push("/collection#collection");
       else setNotice(result.error);
     });
   }

@@ -1,10 +1,32 @@
 ﻿import type { HeroFaction, HeroRole } from "@/features/heroes/constants";
-import type { ArtifactCatalogItem, EquipmentCatalogItem, EquipmentSlot } from "@/types/domain";
+import type { ArtifactCatalogItem, EquipmentCatalogItem, EquipmentSlot, EquipmentStat } from "@/types/domain";
 
 export type ArtifactEffectBreakdown = { unconditional: string[]; faction: string[]; role: string[]; factionActive: boolean; roleActive: boolean };
 
 export function isEquipmentCompatible(item: EquipmentCatalogItem, slot: EquipmentSlot, heroRole: HeroRole | null): boolean {
-  return item.slot === slot && (item.roleRestriction === null || (!!heroRole && item.roleRestriction.toLowerCase() === heroRole));
+  void heroRole;
+  return item.slot === slot;
+}
+
+export type EquipmentBonusBreakdown = { baseStats: EquipmentStat[]; primaryBonuses: EquipmentStat[]; classBonuses: EquipmentStat[]; setBonuses: EquipmentStat[]; setBonusNeedsConfirmation: boolean; totalBonuses: EquipmentStat[] };
+const sumStats = (stats: EquipmentStat[]): EquipmentStat[] => {
+  const sums = new Map<EquipmentStat["stat"], number>();
+  for (const { stat, value } of stats) sums.set(stat, (sums.get(stat) ?? 0) + value);
+  return [...sums].map(([stat, value]) => ({ stat, value }));
+};
+
+export function calculateEquipmentBonuses(items: Partial<Record<EquipmentSlot, EquipmentCatalogItem | null>>, heroRole: HeroRole | null): EquipmentBonusBreakdown {
+  const selected = (["head", "armor", "pants", "shoes"] as const).flatMap((slot) => {
+    const item = items[slot];
+    return item && item.slot === slot ? [item] : [];
+  });
+  const baseStats = selected.flatMap((item) => item.baseStats);
+  const primaryBonuses = selected.flatMap((item) => item.primaryBonuses);
+  const classBonuses = selected.flatMap((item) => item.classBonusFor?.toLowerCase() === heroRole ? item.classBonuses : []);
+  const setBonuses = selected.length === 4 && selected.every((item) => item.setName === "Seagull") ? selected[0].setBonuses : [];
+  const summedPrimary = sumStats(primaryBonuses);
+  const summedClass = sumStats(classBonuses);
+  return { baseStats: sumStats(baseStats), primaryBonuses: summedPrimary, classBonuses: summedClass, setBonuses, setBonusNeedsConfirmation: setBonuses.length > 0 && selected[0].setBonusNeedsConfirmation, totalBonuses: sumStats([...summedPrimary, ...summedClass, ...setBonuses]) };
 }
 
 export function getArtifactEffectBreakdown(item: ArtifactCatalogItem | null, star: number | null, faction: HeroFaction | null, role: HeroRole | null): ArtifactEffectBreakdown {

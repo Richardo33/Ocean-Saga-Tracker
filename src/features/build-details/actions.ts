@@ -21,7 +21,7 @@ export async function saveBuildDetailsAction(input: unknown): Promise<BuildDetai
     if (error) {
       if (error.message.includes("HAKI_STAGE_LOCKED")) return { ok: false, message: "Stage Haki melebihi rank hero saat ini." };
       if (error.message.includes("HERO_NOT_OWNED")) return { ok: false, message: "Build hanya dapat diubah untuk hero yang sudah dimiliki." };
-      if (error.message.includes("EQUIPMENT_NOT_COMPATIBLE")) return { ok: false, message: "Equipment tidak cocok dengan slot atau role hero." };
+      if (error.message.includes("EQUIPMENT_NOT_COMPATIBLE")) return { ok: false, message: "Equipment tidak cocok dengan slot hero." };
       if (error.message.includes("ARTIFACT_NOT_COMPATIBLE")) return { ok: false, message: "Artifact harus RED, sudah dirilis, dan memiliki bintang tersebut." };
       return { ok: false, message: "Build gagal disimpan. Jalankan migration refactor loadout terlebih dahulu." };
     }
